@@ -1,15 +1,29 @@
 # La Casa del Ángel
 
-Proyecto de Bruno Salas: sitio para una residencia de adultos mayores y portal privado de cuidados, con interfaz compartida web, Android e iOS.
+Sitio web y portal privado de cuidados para una residencia de adultos mayores. Los dos están en uso con la residencia. La misma interfaz corre en web, Android e iOS.
 
-React, TypeScript, Vite, Capacitor y Supabase. Enfermería registra alimentación, baño, actividad, medicamentos e incidentes. Familia consulta expedientes autorizados; Managers administran su sede y Dirección general supervisa la organización. Fotografías privadas, compresión con vista previa, auditoría y control de acceso en servidor.
+React, TypeScript, Vite, Capacitor y Supabase. Enfermería registra alimentación, baño, actividad, medicamentos e incidentes. La familia consulta los expedientes que tiene autorizados; cada gerente administra su sede y la dirección general supervisa toda la organización. Las fotografías son privadas y se comprimen con vista previa; hay auditoría y el control de acceso se hace en el servidor.
 
 ## Ejecutar
 
-Node.js 24: npm ci, copiar .env.example a .env.local y configurar un proyecto Supabase propio de evaluación; npm run dev. npm test verifica lógica; npm run build compila. npm run mobile:sync prepara los proyectos móviles. SQL inicial para una base vacía en supabase/migrations; revisar historial y migraciones antes de aplicarlas.
+Necesita Node.js 24 y un proyecto de Supabase propio.
+
+```bash
+npm ci
+cp .env.example .env.local   # llenar con los datos de tu proyecto de Supabase
+npm run dev                  # servidor local
+npm test                     # pruebas de la lógica
+npm run build                # compilación de producción
+npm run mobile:sync          # prepara los proyectos de Android e iOS
+```
+
+El SQL para una base vacía está en `supabase/migrations`; conviene revisar el historial y las migraciones antes de aplicarlas.
 
 ## Estado y límites
 
-Versión de evaluación. Android compilado con firma de depuración; iOS aún requiere compilación y firma Apple. No usar con expedientes reales hasta completar pruebas de permisos entre cuentas, Storage, dispositivos, respaldo, capacidad y revisión legal. Las notificaciones locales requieren permiso y sincronización; no hay push remoto centralizado implementado. La cuenta registrada requiere confirmar correo y asignación administrativa; registrarse no concede acceso clínico.
+- La web y el portal están publicados y los usa la residencia.
+- El APK de Android de este repositorio se compila con la firma de depuración; la firma de publicación no está en el repo. iOS todavía necesita compilarse y firmarse con una cuenta de Apple.
+- Las notificaciones son locales: necesitan permiso y sincronización. No hay notificaciones push desde un servidor.
+- Una cuenta nueva tiene que confirmar su correo y esperar a que la dirección le asigne un rol; registrarse no da acceso a ningún expediente.
 
-Esta copia pública omite configuración operativa privada, cuentas de proveedores, credenciales, capturas del portal e historial privado. Configura tus propios servicios. No incluye ni permite consultar datos de residentes.
+Esta copia pública no incluye la configuración privada de producción, las cuentas de proveedores, las credenciales, las capturas del portal ni datos de residentes. Para correrla hay que configurar servicios propios.
